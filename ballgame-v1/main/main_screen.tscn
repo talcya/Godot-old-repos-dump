@@ -1,0 +1,97 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3pkwm4e3lv6d"]
+
+[ext_resource type="Texture2D" uid="uid://b4sf0i3t82c3k" path="res://assets/main_screen/main_screen_wall.png" id="1_ildpu"]
+[ext_resource type="Theme" uid="uid://c856pw0cx5usc" path="res://assets/themes/theme1.tres" id="4_yu303"]
+
+[node name="MainScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_ildpu")
+
+[node name="MainContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HDivider" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+
+[node name="LeftBox" type="MarginContainer" parent="MainContainer/HDivider"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterBox" type="MarginContainer" parent="MainContainer/HDivider"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="CenterInnnerBox" type="VBoxContainer" parent="MainContainer/HDivider/CenterBox"]
+layout_mode = 2
+
+[node name="CenterTopBox" type="MarginContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CenterBottomBox" type="MarginContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox"]
+layout_mode = 2
+
+[node name="LeftSpacer" type="MarginContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainButtonsBox" type="MarginContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer/MainButtonsBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer/MainButtonsBox/VBoxContainer"]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("4_yu303")
+theme_override_font_sizes/font_size = 36
+text = "Login"
+
+[node name="Button2" type="Button" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer/MainButtonsBox/VBoxContainer"]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("4_yu303")
+theme_override_font_sizes/font_size = 36
+text = "Play as Guest"
+
+[node name="Button3" type="Button" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer/MainButtonsBox/VBoxContainer"]
+custom_minimum_size = Vector2(350, 75)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("4_yu303")
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+
+[node name="RightSpacer" type="MarginContainer" parent="MainContainer/HDivider/CenterBox/CenterInnnerBox/CenterBottomBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightBox" type="MarginContainer" parent="MainContainer/HDivider"]
+layout_mode = 2
+size_flags_horizontal = 3

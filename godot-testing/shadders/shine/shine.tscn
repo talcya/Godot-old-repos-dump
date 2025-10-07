@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://cn1grwnp7abjr"]
+
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="1_r2u3u"]
+[ext_resource type="Shader" uid="uid://d21bkok58tn57" path="res://shadders/shine/shine.gdshader" id="1_u2ooy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2ooy"]
+shader = ExtResource("1_u2ooy")
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/shine_angle = 45.0
+shader_parameter/shine_speed = 0.3
+shader_parameter/shine_delay = 0.0
+shader_parameter/shine_reverse = false
+shader_parameter/Line_Width = 0.09
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Brightness = 3.0
+shader_parameter/Distortion = 2.0
+shader_parameter/LensStrength = 0.05
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u2ooy")
+position = Vector2(443, 473)
+scale = Vector2(6.17188, 5.875)
+texture = ExtResource("1_r2u3u")

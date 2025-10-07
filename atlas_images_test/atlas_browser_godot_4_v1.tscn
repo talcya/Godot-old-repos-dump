@@ -1,0 +1,123 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctgw2nogd800k"]
+
+[ext_resource type="Script" uid="uid://cs6nd80qupn4y" path="res://tools/AtlasBrowser.gd" id="1_to2q6"]
+
+[sub_resource type="Theme" id="Theme_to2q6"]
+
+[node name="AtlasBrowserRoot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HSplit" type="HSplitContainer" parent="."]
+self_modulate = Color(1, 0.910998, 0.974078, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Left" type="VBoxContainer" parent="HSplit"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" type="HBoxContainer" parent="HSplit/Left"]
+layout_mode = 2
+
+[node name="Reload" type="Button" parent="HSplit/Left/Header"]
+layout_mode = 2
+text = "Reload"
+
+[node name="Search" type="LineEdit" parent="HSplit/Left/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Find (regex, e.g. ball_.*)"
+
+[node name="Tree" type="Tree" parent="HSplit/Left"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_to2q6")
+
+[node name="Middle" type="ScrollContainer" parent="HSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Grid" type="GridContainer" parent="HSplit/Middle"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 6
+
+[node name="Right" type="VBoxContainer" parent="HSplit"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+
+[node name="Preview" type="Panel" parent="HSplit/Right"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+
+[node name="Logic" type="Node" parent="."]
+script = ExtResource("1_to2q6")
+
+[node name="PreviewVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0138125
+anchor_top = 0.372407
+anchor_right = 0.224479
+anchor_bottom = 0.372407
+offset_left = -0.52
+offset_top = 116.8
+offset_bottom = 656.8
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Zoom" type="HSlider" parent="PreviewVBox"]
+layout_mode = 2
+min_value = 0.25
+max_value = 8.0
+step = 0.05
+value = 2.0
+
+[node name="PreviewBG" type="ColorRect" parent="PreviewVBox"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+color = Color(0.13, 0.13, 0.13, 1)
+
+[node name="PreviewTex" type="TextureRect" parent="PreviewVBox/PreviewBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 411.0
+offset_top = -7.0
+offset_right = 411.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="Info" type="RichTextLabel" parent="PreviewVBox"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Sprite:[/b] —
+[b]Atlas:[/b] —
+[b]Category:[/b] —
+[b]Rect:[/b] —"
+fit_content = true

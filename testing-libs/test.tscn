@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bptp50ujuho86"]
+
+[ext_resource type="Script" uid="uid://dpyhthci0lbc5" path="res://test.gd" id="1_37kl0"]
+[ext_resource type="Texture2D" uid="uid://bip5og8do1yxl" path="res://testball.png" id="2_8uh7m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6uqi0"]
+radius = 37.2156
+
+[node name="Test" type="Node2D"]
+script = ExtResource("1_37kl0")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(252, 560)
+texture = ExtResource("2_8uh7m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D"]
+shape = SubResource("CircleShape2D_6uqi0")

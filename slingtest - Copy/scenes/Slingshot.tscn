@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://ndb32l0lxln7"]
+
+[ext_resource type="Script" uid="uid://ba6orlos2kc4a" path="res://scripts/slingshot.gd" id="1_iyyy2"]
+[ext_resource type="Texture2D" uid="uid://dfe6ngrwleelr" path="res://assets/slingshot_set (84)_4.png" id="2_iyyy2"]
+
+[node name="Slingshot" type="Node2D"]
+script = ExtResource("1_iyyy2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_iyyy2")
+
+[node name="Left_String" type="Line2D" parent="Sprite2D"]
+points = PackedVector2Array(-29, -76, 0, -5)
+
+[node name="Right_String" type="Line2D" parent="Sprite2D"]
+points = PackedVector2Array(34, -63, 13, -5)
+
+[node name="CenterOfSlingshot" type="Marker2D" parent="Sprite2D"]
+position = Vector2(1, -68)

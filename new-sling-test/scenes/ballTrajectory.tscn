@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmearrfj8qmin"]
+
+[ext_resource type="Script" uid="uid://bta8kiow6msvb" path="res://scripts/ball_trajectory.gd" id="1_81e22"]
+
+[node name="BallTrajectory" type="Line2D"]
+script = ExtResource("1_81e22")

@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://35o6w48a12s5"]
+
+[node name="UserInventory" type="Node2D"]

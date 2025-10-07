@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ca38n7j6rqd0"]
+
+[ext_resource type="Shader" uid="uid://14triepxoy4s" path="res://shadders/water3/water3.gdshader" id="1_nttpt"]
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="2_am0cs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1u1t8"]
+shader = ExtResource("1_nttpt")
+shader_parameter/speed = 0.6
+shader_parameter/scale_factor = 100.0
+shader_parameter/distortion_intensity = 0.7
+shader_parameter/color1 = Color(0.145, 0.145, 0.212, 1)
+shader_parameter/color2 = Color(0.145, 0.145, 0.212, 1)
+shader_parameter/color3 = Color(0.145, 0.145, 0.212, 1)
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_1u1t8")
+position = Vector2(997, 544.5)
+scale = Vector2(12.3281, 8.28906)
+texture = ExtResource("2_am0cs")

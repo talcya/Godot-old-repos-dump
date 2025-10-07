@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://3xtjjujupvvn"]
+
+[ext_resource type="Shader" uid="uid://vls4huff2efl" path="res://shadders/water/water.gdshader" id="1_5w7b5"]
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="2_vifq7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6uqi0"]
+shader = ExtResource("1_5w7b5")
+shader_parameter/background_color = Color(0.3, 0.2, 0.8, 1)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_6uqi0")
+position = Vector2(972, 554.75)
+scale = Vector2(15.1875, 8.66016)
+texture = ExtResource("2_vifq7")

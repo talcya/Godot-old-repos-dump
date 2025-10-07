@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://ck0vypc75d1rd"]
+
+[ext_resource type="Texture2D" uid="uid://c0tqehb81assg" path="res://assets/bucket.png" id="1_1owed"]
+[ext_resource type="Script" uid="uid://i1yepcdamyln" path="res://scripts/bucket.gd" id="1_fy2sx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fy2sx"]
+radius = 6.91138
+height = 97.6865
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aw1xa"]
+radius = 6.91138
+height = 97.6865
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_po8qe"]
+radius = 45.0
+height = 148.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_viw6p"]
+radius = 53.0
+height = 158.0
+
+[node name="Bucket" type="Node2D"]
+script = ExtResource("1_fy2sx")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="AnimatableBody2D"]
+position = Vector2(-85, 2)
+rotation = 2.70789
+shape = SubResource("CapsuleShape2D_fy2sx")
+debug_color = Color(1, 1, 1, 1)
+
+[node name="Right" type="CollisionShape2D" parent="AnimatableBody2D"]
+position = Vector2(85, 2)
+rotation = -2.70875
+shape = SubResource("CapsuleShape2D_aw1xa")
+debug_color = Color(1, 1, 1, 1)
+
+[node name="Internal" type="CollisionShape2D" parent="AnimatableBody2D"]
+position = Vector2(-1, 35)
+rotation = 1.5708
+scale = Vector2(0.399999, 1)
+shape = SubResource("CapsuleShape2D_po8qe")
+debug_color = Color(1, 1, 1, 1)
+
+[node name="Area2D" type="Area2D" parent="AnimatableBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D/Area2D"]
+position = Vector2(0, 1)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_viw6p")
+debug_color = Color(0.81079, 0.00214509, 0.98515, 0.42)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_1owed")

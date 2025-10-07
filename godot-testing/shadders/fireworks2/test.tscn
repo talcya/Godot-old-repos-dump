@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://dyr8ykou6ho0m"]
+
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="1_r2u3u"]
+[ext_resource type="Shader" uid="uid://7td2satrp7go" path="res://shadders/fireworks2/test.gdshader" id="1_u2ooy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2ooy"]
+shader = ExtResource("1_u2ooy")
+shader_parameter/hasNeonEffect = true
+shader_parameter/hasDot = false
+shader_parameter/haszExpend = false
+shader_parameter/theta = 80.0
+shader_parameter/addH = 30.0
+shader_parameter/scale = 0.01
+shader_parameter/light_disperse = 2.0
+shader_parameter/stertch = 30.0
+shader_parameter/speed = 10.0
+shader_parameter/modTime = 20.0
+shader_parameter/rotate_speed = 0.0
+shader_parameter/rotate_plane_speed = 0.0
+shader_parameter/theta_sine_change_speed = 0.0
+shader_parameter/iswhite = false
+shader_parameter/isdarktotransparent = false
+shader_parameter/bemask = false
+shader_parameter/m = 8
+shader_parameter/n = 30
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u2ooy")
+position = Vector2(940, 526)
+scale = Vector2(7.65625, 6.98437)
+texture = ExtResource("1_r2u3u")

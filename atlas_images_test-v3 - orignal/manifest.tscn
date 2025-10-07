@@ -1,0 +1,146 @@
+[gd_scene load_steps=2 format=3 uid="uid://b31nkqg54yh46"]
+
+[ext_resource type="Script" uid="uid://cs6nd80qupn4y" path="res://tools/AtlasBrowser.gd" id="1"]
+
+[node name="AtlasBrowserRoot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSplit" type="HSplitContainer" parent="."]
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Left" type="VBoxContainer" parent="HSplit"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" type="HBoxContainer" parent="HSplit/Left"]
+layout_mode = 2
+
+[node name="Reload" type="Button" parent="HSplit/Left/Header"]
+layout_mode = 2
+text = "Reload"
+
+[node name="Search" type="LineEdit" parent="HSplit/Left/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Find (regex, e.g. ball_.*)"
+
+[node name="ManifestBtn" type="Button" parent="HSplit/Left/Header"]
+layout_mode = 2
+text = "Manifest…"
+
+[node name="MemRefresh" type="Button" parent="HSplit/Left/Header"]
+layout_mode = 2
+text = "Mem↺"
+
+[node name="Tree" type="Tree" parent="HSplit/Left"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Middle" type="ScrollContainer" parent="HSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Grid" type="GridContainer" parent="HSplit/Middle"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 5
+
+[node name="Right" type="VBoxContainer" parent="HSplit"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Preview" type="Panel" parent="HSplit/Right"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewVBox" type="VBoxContainer" parent="HSplit/Right/Preview"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Zoom" type="HSlider" parent="HSplit/Right/Preview/PreviewVBox"]
+layout_mode = 2
+min_value = 0.25
+max_value = 8.0
+step = 0.05
+value = 2.0
+
+[node name="PreviewBG" type="ColorRect" parent="HSplit/Right/Preview/PreviewVBox"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+color = Color(0.13, 0.13, 0.13, 1)
+
+[node name="PreviewTex" type="TextureRect" parent="HSplit/Right/Preview/PreviewVBox/PreviewBG"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch_mode = 5
+
+[node name="Info" type="RichTextLabel" parent="HSplit/Right/Preview/PreviewVBox"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Sprite:[/b] —
+[b]Atlas:[/b] —
+[b]Category:[/b] —
+[b]Rect:[/b] —"
+fit_content = true
+
+[node name="MemPanel" type="Panel" parent="HSplit/Right"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="MemVBox" type="VBoxContainer" parent="HSplit/Right/MemPanel"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="MemHeader" type="HBoxContainer" parent="HSplit/Right/MemPanel/MemVBox"]
+layout_mode = 2
+
+[node name="MemTitle" type="Label" parent="HSplit/Right/MemPanel/MemVBox/MemHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Memory Report"
+
+[node name="MemRefresh2" type="Button" parent="HSplit/Right/MemPanel/MemVBox/MemHeader"]
+layout_mode = 2
+text = "Refresh"
+
+[node name="MemStats" type="RichTextLabel" parent="HSplit/Right/MemPanel/MemVBox"]
+layout_mode = 2
+bbcode_enabled = true
+text = "—"
+fit_content = true
+
+[node name="MemTree" type="Tree" parent="HSplit/Right/MemPanel/MemVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="Logic" type="Node" parent="."]
+script = ExtResource("1")

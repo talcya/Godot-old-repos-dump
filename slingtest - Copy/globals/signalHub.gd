@@ -1,0 +1,11 @@
+extends Node
+
+signal _on_game_start
+signal _on_game_playing
+signal _on_game_ended
+
+signal _on_ball_idle
+signal _on_ball_pulling
+signal _on_ball_trajectory_change
+signal _on_ball_ball_shot
+signal _on_ball_queue_free

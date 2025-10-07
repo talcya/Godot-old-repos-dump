@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1ny2xalauu6"]
+
+[ext_resource type="Shader" uid="uid://c0i8vklvuywie" path="res://shadders/redial-shine/redial-shine.gdshader" id="1_12tad"]
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="2_h2b3n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2ooy"]
+shader = ExtResource("1_12tad")
+shader_parameter/amplitude = 100.0
+shader_parameter/frequency = 8.0
+shader_parameter/light_magnitude = 30.0
+shader_parameter/color_spread = 0.3
+shader_parameter/light_distance = 0.09
+shader_parameter/speed = 0.03
+shader_parameter/cut_angle = true
+shader_parameter/angle = 120.0
+shader_parameter/yshift = -0.6
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u2ooy")
+position = Vector2(1105, 459)
+scale = Vector2(8.70313, 5.90625)
+texture = ExtResource("2_h2b3n")

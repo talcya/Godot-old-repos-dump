@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bntmdetg0thn6"]
+
+[ext_resource type="Script" uid="uid://6n3dw5atru15" path="res://scripts/ball_camera.gd" id="1_jxnal"]
+
+[node name="BallCamera" type="Camera2D"]
+script = ExtResource("1_jxnal")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://70c4c4wm33ux"]
+
+[ext_resource type="Shader" uid="uid://clnx6ilcnjjkm" path="res://shadders/misc/misc.gdshader" id="1_h1m47"]
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="2_o14nl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2ooy"]
+shader = ExtResource("1_h1m47")
+shader_parameter/light_effect = false
+shader_parameter/border_exclusion_effect = false
+shader_parameter/wave_fix_on_border = false
+shader_parameter/water_color = Color(1, 0, 0, 1)
+shader_parameter/water_wave_speed = 2.0
+shader_parameter/water_wave_ci = 0.05
+shader_parameter/water_back_lightness = 0.8
+shader_parameter/ball_color = Color(1, 1, 1, 1)
+shader_parameter/ball_border_ci = 5.0
+shader_parameter/ball_light_speed = 2.0
+shader_parameter/wave_num = 2.0
+shader_parameter/plane_inclined_effect = false
+shader_parameter/plane_inclined_ratio = 0.05
+shader_parameter/iniTime = 0.0
+shader_parameter/height = 0.5
+shader_parameter/oheight = 0.5
+shader_parameter/vibration_effect = false
+shader_parameter/vibration_time = 0.0
+shader_parameter/vibration_effect_timelength = 4.0
+shader_parameter/vibration_speed = 8.0
+shader_parameter/vibration_magnitude = 0.25
+shader_parameter/vibration_wave_ci = 0.3
+shader_parameter/refraction_ratio_glass = 0.2
+shader_parameter/refraction_ratio_water = 0.6
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u2ooy")
+position = Vector2(989, 522)
+scale = Vector2(6.98438, 6.82813)
+texture = ExtResource("2_o14nl")

@@ -1,0 +1,312 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgrj6pridgcex"]
+
+[ext_resource type="Script" uid="uid://cs6nd80qupn4y" path="res://tools/AtlasBrowser.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.2, 0.2, 0.2, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="AtlasBrowserRoot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.18, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HSplit" type="HSplitContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+split_offset = 280
+
+[node name="LeftPanel" type="Panel" parent="MainMargin/HSplit"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="LeftMargin" type="MarginContainer" parent="MainMargin/HSplit/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="LeftVBox" type="VBoxContainer" parent="MainMargin/HSplit/LeftPanel/LeftMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLabel" type="Label" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Atlas Browser"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+
+[node name="ControlsVBox" type="VBoxContainer" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReloadButton" type="Button" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox/ControlsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "🔄 Reload Atlas"
+
+[node name="SearchLabel" type="Label" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox/ControlsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Search (regex):"
+
+[node name="SearchEdit" type="LineEdit" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox/ControlsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+placeholder_text = "e.g. ball_.* or coin"
+
+[node name="TreeContainer" type="VBoxContainer" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="TreeLabel" type="Label" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox/TreeContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Sprites:"
+
+[node name="Tree" type="Tree" parent="MainMargin/HSplit/LeftPanel/LeftMargin/LeftVBox/TreeContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="MiddlePanel" type="Panel" parent="MainMargin/HSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="MiddleVBox" type="VBoxContainer" parent="MainMargin/HSplit/MiddlePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="MiddleHeader" type="MarginContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="GridHeaderHBox" type="HBoxContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/MiddleHeader"]
+layout_mode = 2
+
+[node name="GridLabel" type="Label" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/MiddleHeader/GridHeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Sprite Grid"
+
+[node name="GridSettings" type="HBoxContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/MiddleHeader/GridHeaderHBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ColumnsLabel" type="Label" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/MiddleHeader/GridHeaderHBox/GridSettings"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Columns:"
+
+[node name="ColumnsSpin" type="SpinBox" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/MiddleHeader/GridHeaderHBox/GridSettings"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+min_value = 2.0
+max_value = 12.0
+value = 6.0
+
+[node name="HSeparator2" type="HSeparator" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="GridScroll" type="ScrollContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridMargin" type="MarginContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/GridScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Grid" type="GridContainer" parent="MainMargin/HSplit/MiddlePanel/MiddleVBox/GridScroll/GridMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="RightPanel" type="Panel" parent="MainMargin/HSplit"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="RightMargin" type="MarginContainer" parent="MainMargin/HSplit/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="RightVBox" type="VBoxContainer" parent="MainMargin/HSplit/RightPanel/RightMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviewHeader" type="Label" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Preview"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+
+[node name="ZoomControls" type="HBoxContainer" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ZoomLabel" type="Label" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/ZoomControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Zoom:"
+
+[node name="ZoomSlider" type="HSlider" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/ZoomControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.25
+max_value = 8.0
+step = 0.05
+value = 2.0
+
+[node name="ZoomValue" type="Label" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/ZoomControls"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "2.0x"
+horizontal_alignment = 2
+
+[node name="PreviewContainer" type="Panel" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="PreviewBG" type="ColorRect" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/PreviewContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="PreviewTex" type="TextureRect" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/PreviewContainer/PreviewBG"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="InfoSection" type="VBoxContainer" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="InfoHeader" type="Label" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/InfoSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Information"
+
+[node name="InfoPanel" type="Panel" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/InfoSection"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="InfoMargin" type="MarginContainer" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/InfoSection/InfoPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Info" type="RichTextLabel" parent="MainMargin/HSplit/RightPanel/RightMargin/RightVBox/InfoSection/InfoPanel/InfoMargin"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[b][color=#60A5FA]Sprite:[/color][/b] —
+[b][color=#34D399]Atlas:[/color][/b] —
+[b][color=#F59E0B]Category:[/color][/b] —
+[b][color=#EC4899]Rect:[/color][/b] —"
+fit_content = true
+
+[node name="Logic" type="Node" parent="."]
+script = ExtResource("1")

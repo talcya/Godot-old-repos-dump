@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcequi4rsl0xb"]
+
+[ext_resource type="Texture2D" uid="uid://d1moid88r3doy" path="res://icon.svg" id="1_r2u3u"]
+[ext_resource type="Shader" uid="uid://c1vngfd5eujlx" path="res://shadders/shiny-border/test.gdshader" id="1_u2ooy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2ooy"]
+shader = ExtResource("1_u2ooy")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+
+[node name="Test" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u2ooy")
+position = Vector2(964, 556)
+scale = Vector2(6.3125, 5.42188)
+texture = ExtResource("1_r2u3u")
